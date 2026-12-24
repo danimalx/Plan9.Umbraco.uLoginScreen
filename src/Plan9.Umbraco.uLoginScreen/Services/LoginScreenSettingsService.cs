@@ -37,6 +37,7 @@ internal class LoginScreenSettingsService : ILoginScreenSettingsService
         var dto = new LoginScreenSettingsDto
         {
             LogoKey = settings.LogoKey,
+            MobileLogoKey = settings.MobileLogoKey,
             BackgroundMode = settings.BackgroundMode.ToString(),
             BackgroundImageKey = settings.BackgroundImageKey,
             BackgroundFolderKey = settings.BackgroundFolderKey,
@@ -70,6 +71,7 @@ internal class LoginScreenSettingsService : ILoginScreenSettingsService
         return new LoginScreenSettings
         {
             LogoKey = dto.LogoKey,
+            MobileLogoKey = dto.MobileLogoKey,
             BackgroundMode = Enum.TryParse(dto.BackgroundMode, out BackgroundMode mode) ? mode : BackgroundMode.Default,
             BackgroundImageKey = dto.BackgroundImageKey,
             BackgroundFolderKey = dto.BackgroundFolderKey,

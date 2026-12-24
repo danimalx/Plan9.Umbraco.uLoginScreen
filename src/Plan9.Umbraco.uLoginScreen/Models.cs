@@ -29,6 +29,9 @@ public class LoginScreenSettings
 {
     public Guid? LogoKey { get; set; }
 
+    /// <summary>Shown on small screens. When empty, <see cref="LogoKey"/> is used there too.</summary>
+    public Guid? MobileLogoKey { get; set; }
+
     public BackgroundMode BackgroundMode { get; set; }
 
     public Guid? BackgroundImageKey { get; set; }

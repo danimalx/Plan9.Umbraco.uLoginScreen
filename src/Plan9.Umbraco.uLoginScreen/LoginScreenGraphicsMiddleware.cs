@@ -68,7 +68,8 @@ internal class LoginScreenGraphicsMiddleware
             return graphicName switch
             {
                 "login-background" => await mediaService.GetBackgroundUrlAsync(_settingsService.Get()),
-                "login-logo" or "login-logo-alternative" => await mediaService.GetLogoUrlAsync(_settingsService.Get()),
+                "login-logo" => await mediaService.GetLogoUrlAsync(_settingsService.Get()),
+                "login-logo-alternative" => await mediaService.GetMobileLogoUrlAsync(_settingsService.Get()),
                 _ => null,
             };
         }

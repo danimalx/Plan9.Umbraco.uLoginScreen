@@ -139,7 +139,6 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
         ${this.#renderGreeting(this._settings.captions)} ${this.#renderLabels()}
       </div>
       <div id="side">
-        ${this.#renderPreview(this._settings)}
         <uui-button
           id="save"
           look="primary"
@@ -147,6 +146,7 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
           label="Save"
           .state=${this._saveState}
           @click=${this.#save}></uui-button>
+        ${this.#renderPreview(this._settings)}
       </div>
     `;
   }
@@ -156,6 +156,15 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
       <uui-box headline="Logo">
         <p>Shown in the top left corner. Leave empty to keep Umbraco's logo.</p>
         ${this.#renderMediaInput(settings.logoKey, IMAGE_TYPES, (logoKey) => this.#update({ logoKey }))}
+      </uui-box>
+      <uui-box headline="Mobile logo">
+        <p>
+          Shown on small screens, on a light grey background instead of the main image. Leave empty to use the logo
+          above.
+        </p>
+        ${this.#renderMediaInput(settings.mobileLogoKey, IMAGE_TYPES, (mobileLogoKey) =>
+          this.#update({ mobileLogoKey }),
+        )}
       </uui-box>
     `;
   }
@@ -293,7 +302,7 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
 
     return html`
       <uui-box headline="Preview">
-        <div id="preview" aria-hidden="true">
+        <div id="preview" class="preview" aria-hidden="true">
           <div id="preview-image">
             ${background
               ? html`<umb-imaging-thumbnail
@@ -302,26 +311,42 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
                   .height=${600}
                   .mode=${CROP}></umb-imaging-thumbnail>`
               : html`<img src="/umbraco/assets/login.jpg" alt="" />`}
-            ${settings.logoKey
-              ? html`<umb-imaging-thumbnail
-                  id="preview-logo"
-                  .unique=${settings.logoKey}
-                  .width=${300}
-                  .height=${100}
-                  .mode=${MAX}></umb-imaging-thumbnail>`
-              : html`<img id="preview-logo" src="/umbraco/assets/logo_light.svg" alt="" />`}
+            ${this.#renderPreviewLogo(settings.logoKey, '/umbraco/assets/logo_light.svg')}
           </div>
-          <div id="preview-form">
-            <strong>${greeting}</strong>
-            <span>${captions.usernameLabel || 'E-mail'}</span>
-            <i></i>
-            <span>${captions.passwordLabel || 'Password'}</span>
-            <i></i>
-            <small>${captions.forgottenPassword || 'Forgotten password?'}</small>
-            <b>${captions.loginButton || 'Login'}</b>
-          </div>
+          ${this.#renderPreviewForm(captions, greeting)}
         </div>
       </uui-box>
+      <uui-box headline="Mobile preview">
+        <div id="mobile-preview" class="preview" aria-hidden="true">
+          ${this.#renderPreviewLogo(settings.mobileLogoKey ?? settings.logoKey, '/umbraco/assets/logo_dark.svg')}
+          ${this.#renderPreviewForm(captions, greeting)}
+        </div>
+      </uui-box>
+    `;
+  }
+
+  #renderPreviewLogo(key: string | null, fallback: string) {
+    return key
+      ? html`<umb-imaging-thumbnail
+          class="preview-logo"
+          .unique=${key}
+          .width=${300}
+          .height=${100}
+          .mode=${MAX}></umb-imaging-thumbnail>`
+      : html`<img class="preview-logo" src=${fallback} alt="" />`;
+  }
+
+  #renderPreviewForm(captions: LoginScreenCaptions, greeting: string) {
+    return html`
+      <div class="preview-form">
+        <strong>${greeting}</strong>
+        <span>${captions.usernameLabel || 'E-mail'}</span>
+        <i></i>
+        <span>${captions.passwordLabel || 'Password'}</span>
+        <i></i>
+        <small>${captions.forgottenPassword || 'Forgotten password?'}</small>
+        <b>${captions.loginButton || 'Login'}</b>
+      </div>
     `;
   }
 
@@ -392,9 +417,19 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
     }
 
     #preview {
-      display: flex;
       gap: 12px;
       aspect-ratio: 16 / 10;
+    }
+
+    #mobile-preview {
+      position: relative;
+      width: 150px;
+      margin: 0 auto;
+      aspect-ratio: 9 / 16;
+    }
+
+    .preview {
+      display: flex;
       padding: 10px;
       box-sizing: border-box;
       background: #f4f4f4;
@@ -404,7 +439,7 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
     }
 
     #preview-image,
-    #preview-form {
+    .preview-form {
       flex: 1 1 0;
       min-width: 0;
     }
@@ -421,7 +456,7 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
       object-fit: cover;
     }
 
-    #preview-image > #preview-logo {
+    .preview .preview-logo {
       position: absolute;
       top: 8px;
       left: 8px;
@@ -429,7 +464,7 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
       height: 16px;
     }
 
-    #preview-form {
+    .preview-form {
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -438,7 +473,7 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
       overflow-wrap: anywhere;
     }
 
-    #preview-form strong {
+    .preview-form strong {
       margin-bottom: 6px;
       color: #283a97;
       font-size: 18px;
@@ -447,18 +482,18 @@ export class ULoginScreenDashboardElement extends UmbLitElement {
       text-align: center;
     }
 
-    #preview-form i {
+    .preview-form i {
       height: 12px;
       border: 1px solid #d8d7d9;
       background: #fff;
     }
 
-    #preview-form small {
+    .preview-form small {
       align-self: flex-end;
       font-size: 8px;
     }
 
-    #preview-form b {
+    .preview-form b {
       padding: 4px;
       border-radius: 10px;
       background: #283a97;

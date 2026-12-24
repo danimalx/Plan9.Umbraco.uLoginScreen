@@ -2,7 +2,7 @@
   "$schema": "https://json.schemastore.org/umbraco-package.json",
   "id": "Plan9.Umbraco.uLoginScreen",
   "name": "uLoginScreen",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "allowTelemetry": true,
   "extensions": [
     {

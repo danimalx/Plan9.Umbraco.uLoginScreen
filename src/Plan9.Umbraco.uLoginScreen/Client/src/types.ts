@@ -14,6 +14,8 @@ export interface LoginScreenCaptions {
 
 export interface LoginScreenSettings {
   logoKey: string | null;
+  /** Shown on small screens. When empty, the main logo is used there too. */
+  mobileLogoKey: string | null;
   backgroundMode: BackgroundMode;
   backgroundImageKey: string | null;
   backgroundFolderKey: string | null;

@@ -57,6 +57,11 @@ public class LoginScreenSettingsController : ControllerBase
             return "The logo must be an image from the Media library.";
         }
 
+        if (settings.MobileLogoKey is Guid mobileLogo && await _mediaService.IsImageAsync(mobileLogo) is false)
+        {
+            return "The mobile logo must be an image from the Media library.";
+        }
+
         if (settings.BackgroundMode == BackgroundMode.Single
             && (settings.BackgroundImageKey is not Guid image || await _mediaService.IsImageAsync(image) is false))
         {

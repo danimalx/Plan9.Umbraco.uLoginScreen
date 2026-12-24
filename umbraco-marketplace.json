@@ -26,8 +26,12 @@
       "Caption": "The login page with a custom logo, main image, greeting and captions."
     },
     {
+      "ImageUrl": "https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/login-page-mobile.png",
+      "Caption": "The login page on a phone, with its own logo."
+    },
+    {
       "ImageUrl": "https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/login-screen-tab.png",
-      "Caption": "The Login Screen tab in the Content section, with a live preview."
+      "Caption": "The Login Screen tab in the Content section, with live previews."
     },
     {
       "ImageUrl": "https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/greetings.png",

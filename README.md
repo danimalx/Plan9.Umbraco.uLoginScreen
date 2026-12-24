@@ -11,13 +11,16 @@ Works with Umbraco 17.
 ## What you can change
 
 - **Logo:** one image from the Media library.
+- **Mobile logo:** an optional second logo for small screens. If you don't choose one, the main logo is used.
 - **Main image:** a single image, or a random image from a Media folder on each visit.
 - **Greeting:** one greeting for every day, or a different one for each day of the week.
 - **Form captions:** the username or email label, the password label, the login button and the forgotten password link.
 
-Anything you leave empty keeps Umbraco's own image or text. A preview updates as you make changes.
+Anything you leave empty keeps Umbraco's own image or text. The previews update as you make changes.
 
-![The Login Screen tab, with a random image folder chosen and a preview alongside](https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/login-screen-tab.png)
+![The Login Screen tab, with previews of the login page on a computer and on a phone](https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/login-screen-tab.png)
+
+![The login page on a phone, with its own logo](https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/login-page-mobile.png)
 
 ![A greeting for each day of the week, and the form captions](https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/greetings.png)
 
@@ -36,7 +39,7 @@ The first start creates one database table, `uLoginScreenSettings`. Umbraco's ow
 - **Who can change it:** anyone with access to the Content section.
 - **Where settings are stored:** in the database, so they survive deployments. They don't travel with your code, so set up staging and live separately.
 - **Random images:** only images directly inside the chosen folder are used, not those in subfolders. If the folder has no images, Umbraco's own image is shown.
-- **Small screens:** Umbraco hides the main image and shows the logo on a light grey background, so a white logo will be hard to see there.
+- **Small screens:** Umbraco hides the main image and shows the logo on a light grey background. If your logo is white, choose a darker mobile logo.
 - **Image sizes:** large images are resized for the login screen automatically. SVG files are used as they are.
 - **Languages:** there is one set of captions, used in the site's default backoffice language (`DefaultUILanguage`).
 - **Signed out and timed out screens:** these use the same logo and main image. The signed out screen also uses your greeting.

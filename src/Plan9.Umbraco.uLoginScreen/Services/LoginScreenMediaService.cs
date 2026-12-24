@@ -20,6 +20,9 @@ public interface ILoginScreenMediaService
 
     Task<string?> GetLogoUrlAsync(LoginScreenSettings settings);
 
+    /// <summary>Gets the logo for small screens, which is the main logo unless a mobile one is set.</summary>
+    Task<string?> GetMobileLogoUrlAsync(LoginScreenSettings settings);
+
     Task<string?> GetBackgroundUrlAsync(LoginScreenSettings settings);
 }
 
@@ -69,11 +72,10 @@ internal class LoginScreenMediaService : ILoginScreenMediaService
         return new FolderImages(images.Count, images.Take(sampleSize).ToList());
     }
 
-    // The login screen shows the logo 55px high, so this stays sharp on high-density displays.
-    public async Task<string?> GetLogoUrlAsync(LoginScreenSettings settings)
-        => settings.LogoKey is Guid key && await GetImageUrlAsync(key) is string url
-            ? Resize(url, height: 220)
-            : null;
+    public Task<string?> GetLogoUrlAsync(LoginScreenSettings settings) => GetLogoUrlAsync(settings.LogoKey);
+
+    public async Task<string?> GetMobileLogoUrlAsync(LoginScreenSettings settings)
+        => await GetLogoUrlAsync(settings.MobileLogoKey) ?? await GetLogoUrlAsync(settings.LogoKey);
 
     public async Task<string?> GetBackgroundUrlAsync(LoginScreenSettings settings)
     {
@@ -86,6 +88,12 @@ internal class LoginScreenMediaService : ILoginScreenMediaService
 
         return url is null ? null : Resize(url, width: 1920);
     }
+
+    // The login screen shows the logo 55px high, so this stays sharp on high-density displays.
+    private async Task<string?> GetLogoUrlAsync(Guid? logoKey)
+        => logoKey is Guid key && await GetImageUrlAsync(key) is string url
+            ? Resize(url, height: 220)
+            : null;
 
     private async Task<string?> GetRandomImageUrlAsync(Guid folderKey)
     {
