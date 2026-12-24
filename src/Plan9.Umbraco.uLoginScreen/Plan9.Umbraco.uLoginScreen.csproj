@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Razor">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Plan9.ULoginScreen</RootNamespace>
+    <StaticWebAssetBasePath>/</StaticWebAssetBasePath>
+    <!-- The site that installs the package decides which Umbraco version, and so which of its dependencies, it runs. -->
+    <NuGetAuditMode>direct</NuGetAuditMode>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <PackageId>Plan9.Umbraco.uLoginScreen</PackageId>
+    <Version>1.0.0</Version>
+    <Title>uLoginScreen</Title>
+    <Product>uLoginScreen</Product>
+    <Authors>Plan 9</Authors>
+    <Company>Plan 9</Company>
+    <Description>Change the Umbraco login screen from the backoffice: logo, a single or random background image, daily greetings and form labels.</Description>
+    <PackageTags>umbraco;umbraco-marketplace;umbraco-cms;login;login-screen;branding;backoffice</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageProjectUrl>https://github.com/danimalx/Plan9.Umbraco.uLoginScreen</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/danimalx/Plan9.Umbraco.uLoginScreen</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+  </PropertyGroup>
+
+  <!-- Built against the lowest supported version so the package installs on every Umbraco 17 release. -->
+  <ItemGroup>
+    <PackageReference Include="Umbraco.Cms.Api.Common" Version="[17.0.0,18.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Web.Common" Version="[17.0.0,18.0.0)" />
+    <PackageReference Include="Umbraco.Cms.Infrastructure" Version="[17.0.0,18.0.0)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Remove="Client\**" />
+    <None Remove="Client\**" />
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+    <None Include="assets\icon.png" Pack="true" PackagePath="\" />
+  </ItemGroup>
+</Project>

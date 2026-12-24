@@ -1,0 +1,26 @@
+{
+  "$schema": "https://json.schemastore.org/umbraco-package.json",
+  "id": "Plan9.Umbraco.uLoginScreen",
+  "name": "uLoginScreen",
+  "version": "1.0.0",
+  "allowTelemetry": true,
+  "extensions": [
+    {
+      "type": "dashboard",
+      "alias": "uLoginScreen.Dashboard",
+      "name": "uLoginScreen Dashboard",
+      "element": "/App_Plugins/uLoginScreen/u-login-screen.js",
+      "weight": -10,
+      "meta": {
+        "label": "Login Screen",
+        "pathname": "login-screen"
+      },
+      "conditions": [
+        {
+          "alias": "Umb.Condition.SectionAlias",
+          "match": "Umb.Section.Content"
+        }
+      ]
+    }
+  ]
+}

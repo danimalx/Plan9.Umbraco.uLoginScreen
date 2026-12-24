@@ -1,0 +1,37 @@
+{
+  "$schema": "https://marketplace.umbraco.com/umbraco-marketplace-schema.json",
+  "Title": "uLoginScreen",
+  "Description": "Change the Umbraco login screen from the backoffice: the logo, a single or random main image, a greeting for each day of the week and the form captions.",
+  "Category": "Editor Tools",
+  "LicenseTypes": [
+    "Free"
+  ],
+  "PackageType": "Package",
+  "Tags": [
+    "login",
+    "login screen",
+    "branding",
+    "white label",
+    "backoffice"
+  ],
+  "AuthorDetails": {
+    "Name": "Plan 9",
+    "Url": "https://www.plan9.co.uk"
+  },
+  "DocumentationUrl": "https://github.com/danimalx/Plan9.Umbraco.uLoginScreen#readme",
+  "IssueTrackerUrl": "https://github.com/danimalx/Plan9.Umbraco.uLoginScreen/issues",
+  "Screenshots": [
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/login-page.png",
+      "Caption": "The login page with a custom logo, main image, greeting and captions."
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/login-screen-tab.png",
+      "Caption": "The Login Screen tab in the Content section, with a live preview."
+    },
+    {
+      "ImageUrl": "https://raw.githubusercontent.com/danimalx/Plan9.Umbraco.uLoginScreen/main/docs/screenshots/greetings.png",
+      "Caption": "A greeting for each day of the week, and the form captions."
+    }
+  ]
+}
